@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator | Smart Tax Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <div>
+                <h2>GST Calculator</h2>
+                <small>Smart Tax Calculator</small>
+            </div>
+        </div>
+        <span class="status">● Online Calculator</span>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">SIMPLE • FAST • ACCURATE</span>
+            <h1>GST Calculator</h1>
+            <p>Calculate GST instantly with a simple and powerful tool.</p>
+        </section>
+
+        <section class="calculator">
+
+            <div class="input-section">
+                <h2>Calculate Your GST</h2>
+                <p class="subtitle">Enter your amount and select GST rate.</p>
+
+                <label>Calculation Type</label>
+                <div class="mode-buttons">
+                    <button id="addBtn" class="mode active" onclick="setMode('add')">
+                        + Add GST
+                    </button>
+                    <button id="removeBtn" class="mode" onclick="setMode('remove')">
+                        − Remove GST
+                    </button>
+                </div>
+
+                <label for="amount">Enter Amount (₹)</label>
+                <input type="number" id="amount" placeholder="e.g. 10000" min="0">
+
+                <label for="rate">GST Rate (%)</label>
+                <select id="rate">
+                    <option value="5">5% GST</option>
+                    <option value="12">12% GST</option>
+                    <option value="18" selected>18% GST</option>
+                    <option value="28">28% GST</option>
+                </select>
+
+                <button class="calculate-btn" onclick="calculateGST()">
+                    Calculate GST →
+                </button>
+
+                <button class="reset-btn" onclick="resetCalculator()">
+                    ↻ Reset Calculator
+                </button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-heading">
+                    <div>
+                        <h2>Calculation Result</h2>
+                        <p>Your GST breakdown</p>
+                    </div>
+                    <span class="result-icon">₹</span>
+                </div>
+
+                <div class="total-card">
+                    <span id="totalLabel">Total Amount (Including GST)</span>
+                    <h1 id="netAmount">₹0.00</h1>
+                    <small>Final Amount</small>
+                </div>
+
+                <div class="breakdown">
+                    <div class="result-row">
+                        <span>Original Amount</span>
+                        <strong id="originalAmount">₹0.00</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>GST Rate</span>
+                        <strong id="gstRate">18%</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Total GST Amount</span>
+                        <strong id="gstAmount">₹0.00</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>CGST Amount</span>
+                        <strong id="cgstAmount">₹0.00</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>SGST Amount</span>
+                        <strong id="sgstAmount">₹0.00</strong>
+                    </div>
+                </div>
+
+                <button class="copy-btn" onclick="copyResult()">
+                    📋 Copy Result
+                </button>
+
+                <p id="message" class="message"></p>
+            </div>
+
+        </section>
+
+        <section class="info">
+            <h3>Why Use Our GST Calculator?</h3>
+            <div class="info-grid">
+                <div>⚡ <b>Fast Calculation</b><small>Instant GST results</small></div>
+                <div>🎯 <b>Accurate Results</b><small>Reliable calculations</small></div>
+                <div>📱 <b>Responsive Design</b><small>Works on all devices</small></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 GST Calculator. Built with ❤️ using HTML, CSS & JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
